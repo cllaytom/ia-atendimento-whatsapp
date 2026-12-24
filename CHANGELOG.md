@@ -14,7 +14,7 @@
 - `feat` — Integração PIX no Central Android (cliente `PagamentoPix`, UI de dados/QR/copia e cola/polling, licença persistente de Preparação, liberação de Parte 2 só na janela normal de 30 min presa a serial+payment_id, botões neutros nos gates, `central_api_url` em `strings.xml` vazia até publicar; APK de validação em `I:\motog20\tmp-testes\CentralAndroid-pix.apk`).
 - `test` — 32 testes do fluxo Central / 116 PASS na suíte completa (inclui concorrência de criação, proxy XFF e dedupe de migração); nenhuma cobrança real criada. APK compila com aapt2/javac/d8/apksigner.
 - `review` — Revisão `testes` do backend (116 PASS) e do Android: PASS final após correções B-1/B-2/B-3 (recriação da Activity durante polling/liberação/falha).
-- `ops` — Contas Render+Neon, URL HTTPS pública, preenchimento de `central_api_url` e publicação do APK cliente ainda pendentes; serviço não publicado.
+- `ops` — Deploy preparado: `render.yaml` (Blueprint free), branch `central-api-pix` publicada (`8a0a5db`), bundle `central-api-deploy.zip` (`487B16D5...745E9C`), smoke local do bundle OK sem PIX real. Contas Render+Neon, URL HTTPS pública, preenchimento de `central_api_url` e publicação do APK cliente ainda pendentes; serviço não publicado.
 
 ## 2026-12-13
 - `fix` — Pergunta solta ("vocês aceitam cartão?", "aceita pix?") é tratada como dúvida/base antes de cair na IA livre; `parece_pergunta` reconhece plural e cartão/boleto.

@@ -10,6 +10,12 @@ Servico separado do painel local. Expoe apenas:
 
 Nenhuma credencial fica no APK. O celular so recebe a URL HTTPS publica.
 
+## Arquivos prontos
+
+- Branch publicada no repo `cllaytom/ia-atendimento-whatsapp`: `central-api-pix` (commit `8a0a5db`), com `central_api.py`, `requirements-central.txt`, `render.yaml`, `app/clientes/{central_store,pagamento_linkssh,config,schemas}.py`, `app/clientes/routers/central.py`, `app/config.py` e testes.
+- Bundle minimo (sem o restante do repo): `I:\motog20\tmp-testes\central-api-deploy.zip` (`487B16D5...745E9C`, 15374 B) e pasta `I:\motog20\tmp-testes\central-api-deploy\` (13 arquivos, inclui `render.yaml` e este doc).
+- Smoke local do bundle (SQLite temporario, sem PIX real): `GET /health` 200, admin sem token 401, `POST /pix` incompleto 422, status desconhecido 404, `migrar_schema` rodou no boot.
+
 ## Recomendacao gratuita (2026): Render Free + Neon Postgres
 
 1. **Banco persistente**: criar projeto no Neon (https://neon.com, plano Free, sem cartao, 1 GB,
@@ -17,6 +23,11 @@ Nenhuma credencial fica no APK. O celular so recebe a URL HTTPS publica.
    `postgresql://USER:SENHA@HOST/DB?sslmode=require`.
 2. **Web service**: criar Web Service no Render (https://render.com, plano Free, sem cartao,
    750 h/mes, HTTPS automatico).
+   - **Blueprint (recomendado)**: New > Blueprint, apontar para o repo `cllaytom/ia-atendimento-whatsapp`
+     e branch `central-api-pix`; o `render.yaml` define build (`pip install -r requirements-central.txt`),
+     start (`uvicorn central_api:app --host 0.0.0.0 --port $PORT`), health `/health`, `plan: free` e
+     `autoDeployTrigger: 'off'`; o Render pede os valores dos envs `sync: false` no momento da criacao.
+   - **Manual** (se preferir configurar na mao): usar os dados abaixo.
    - Repositorio: o mesmo repo `I:\ia atendimento` (ou um repo/zip so com `app/`, `central_api.py`,
      `requirements-central.txt`).
    - Root Directory: raiz do repo.
