@@ -22,7 +22,7 @@ Nenhuma credencial fica no APK. O celular so recebe a URL HTTPS publica.
 - `requirements-central.txt` passou a incluir `psycopg[binary]>=3.2` (commit `66e6827`): SQLAlchemy 2.1 no Render usa `psycopg` 3 para `postgresql://`.
 - Verificado ao vivo (sem criar PIX real): `GET /health` -> 200 `{"ok":true}`; `GET /admin/pendentes` sem token -> 401; `POST /pix` com payload incompleto -> 422; `POST /pix/status` de cobranca desconhecida -> 404.
 - Resolvido (2026-12-24): `CENTRAL_ADMIN_TOKEN` regravado via Render API com o token novo de 48 chars (`05b190...a1d3`); `LINKSSH_PAYMENT_REF` estava com `\n` no fim (65 chars) e foi regravado com 64 chars; deploy `dep-dcmhmq2vcj2c739hkjp0` Live. Validado: `GET /admin/pendentes` com token -> 200 `[]`; sem token -> 401. A chave API usada era somente leitura e foi promovida para escrita no painel; revogar ao terminar.
-- Senha do Postgres Neon apareceu no chat: rotacionar no console do Neon e atualizar `CENTRAL_DATABASE_URL` no Render.
+- Senha do Postgres Neon apareceu no chat: rotacionada em 2026-12-24 (`ALTER ROLE neondb_owner PASSWORD`; nova senha 32 hex não gravada em docs), `CENTRAL_DATABASE_URL` regravada pelo Render API e deploy `dep-dcmhp9142hec73el7seg` Live; admin com token 200 `[]`.
 
 ## Recomendacao gratuita (2026): Render Free + Neon Postgres
 
