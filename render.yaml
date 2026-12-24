@@ -1,0 +1,26 @@
+# Blueprint Render para a API de pagamentos PIX do Central Android.
+# Docs: DEPLOY-CENTRAL-API.md. Segredos NUNCA ficam aqui: use sync: false e
+# preencha no painel do Render. Banco persistente: Neon Postgres (connection
+# string com ?sslmode=require) -> CENTRAL_DATABASE_URL.
+services:
+  - type: web
+    name: central-android-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements-central.txt
+    startCommand: uvicorn central_api:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    autoDeployTrigger: 'off'
+    envVars:
+      - key: CENTRAL_DATABASE_URL
+        sync: false
+      - key: CENTRAL_ADMIN_TOKEN
+        sync: false
+      - key: LINKSSH_PAYMENT_BYID
+        sync: false
+      - key: LINKSSH_PAYMENT_REF
+        sync: false
+      - key: CENTRAL_TRUST_PROXY
+        value: "true"
+      - key: CENTRAL_TRUSTED_PROXIES
+        sync: false

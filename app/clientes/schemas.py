@@ -220,6 +220,98 @@ class PagamentoIn(BaseModel):
     descricao: str | None = None
 
 
+class ClientePagamentoIn(BaseModel):
+    nome: str = Field(min_length=1, max_length=160)
+    email: str = Field(min_length=3, max_length=160)
+    telefone: str = Field(default="", max_length=40)
+    cpf: str = Field(default="", max_length=20)
+
+
+class PixCreateIn(BaseModel):
+    plano_id: int = Field(gt=0)
+    cliente: ClientePagamentoIn
+    tipo: str = "usuario"
+    tipo_protocolo: str | None = None
+    cupom: str = ""
+    aceite_termos: bool = True
+    assinatura_id: int | None = Field(default=None, gt=0)
+    byid: str | None = None
+    ref_code: str | None = None
+    device_id: str | None = None
+
+
+class PixStatusIn(BaseModel):
+    payment_id: str = Field(min_length=1, max_length=120)
+    assinatura_id: int | None = Field(default=None, gt=0)
+    byid: str | None = None
+
+
+class PixCreateOut(BaseModel):
+    payment_id: str
+    assinatura_id: int | None = None
+    qr_code: str | None = None
+    qr_code_base64: str | None = None
+    valor: float | None = None
+    expiracao: str | None = None
+    raw: dict = Field(default_factory=dict)
+
+
+class PixStatusOut(BaseModel):
+    payment_id: str
+    status: str
+    assinatura_id: int | None = None
+
+
+class CentralPixCreateIn(BaseModel):
+    request_id: str = Field(min_length=16, max_length=80)
+    serial: str = Field(min_length=1, max_length=80)
+    operacao: Literal["preparacao", "parte2"]
+    cliente: ClientePagamentoIn
+
+
+class CentralPixCreateOut(BaseModel):
+    request_id: str
+    payment_id: str
+    serial: str
+    operacao: str
+    plano_id: int
+    valor: float
+    status: str
+    qr_code: str | None = None
+    qr_code_base64: str | None = None
+    expiracao: str | None = None
+
+
+class CentralPixStatusIn(BaseModel):
+    payment_id: str = Field(min_length=1, max_length=120)
+    serial: str = Field(min_length=1, max_length=80)
+
+
+class CentralPixStatusOut(BaseModel):
+    payment_id: str
+    serial: str
+    operacao: str
+    status: str
+    autorizado: bool
+
+
+class CentralAdminItemOut(BaseModel):
+    request_id: str
+    payment_id: str | None = None
+    serial: str
+    operacao: str
+    plano_id: int
+    valor: float
+    status: str
+    criado_em: datetime
+
+
+class CentralAdminReconcileIn(BaseModel):
+    request_id: str = Field(min_length=16, max_length=80)
+    acao: Literal["concluir", "cancelar"]
+    payment_id: str | None = Field(default=None, max_length=120)
+
+
 class LancamentoOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     id: int
