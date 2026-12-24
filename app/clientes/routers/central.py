@@ -35,7 +35,7 @@ router = APIRouter(prefix="/central/pagamentos", tags=["central-pagamentos"])
 log = logging.getLogger(__name__)
 
 # Valores fixos espelhando os planos ativos no LinkSSH (585/583/584).
-VALOR_PREPARACAO = 100.0
+VALOR_PREPARACAO = 0.01
 VALOR_PARTE2_PRIMEIRA = 200.0
 VALOR_PARTE2_RECOMPRA = 130.0
 
