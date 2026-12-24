@@ -16,6 +16,14 @@ Nenhuma credencial fica no APK. O celular so recebe a URL HTTPS publica.
 - Bundle minimo (sem o restante do repo): `I:\motog20\tmp-testes\central-api-deploy.zip` (`487B16D5...745E9C`, 15374 B) e pasta `I:\motog20\tmp-testes\central-api-deploy\` (13 arquivos, inclui `render.yaml` e este doc).
 - Smoke local do bundle (SQLite temporario, sem PIX real): `GET /health` 200, admin sem token 401, `POST /pix` incompleto 422, status desconhecido 404, `migrar_schema` rodou no boot.
 
+## Publicado (2026-12-24)
+
+- API: `https://central-android-api.onrender.com` (Render Blueprint `Central android`, branch `central-api-pix`; servico `central-android-api` Live em 2026-12-24 09:38 GMT-3, source `66e6827`).
+- `requirements-central.txt` passou a incluir `psycopg[binary]>=3.2` (commit `66e6827`): SQLAlchemy 2.1 no Render usa `psycopg` 3 para `postgresql://`.
+- Verificado ao vivo (sem criar PIX real): `GET /health` -> 200 `{"ok":true}`; `GET /admin/pendentes` sem token -> 401; `POST /pix` com payload incompleto -> 422; `POST /pix/status` de cobranca desconhecida -> 404.
+- Pendencia operacional: `GET /admin/pendentes` com o `CENTRAL_ADMIN_TOKEN` combinado respondeu 401 (sem token tambem 401, e o codigo devolve 503 se a variavel estiver vazia, ou seja, o env esta preenchido com valor divergente). Conferir/reaplicar `CENTRAL_ADMIN_TOKEN` no Environment do Render; nao afeta o fluxo PIX do APK, so a conciliacao admin.
+- Senha do Postgres Neon apareceu no chat: rotacionar no console do Neon e atualizar `CENTRAL_DATABASE_URL` no Render.
+
 ## Recomendacao gratuita (2026): Render Free + Neon Postgres
 
 1. **Banco persistente**: criar projeto no Neon (https://neon.com, plano Free, sem cartao, 1 GB,
